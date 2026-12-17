@@ -1,0 +1,26 @@
+# Bible Verse Lookup
+
+Type a Bible reference (for example `Romans 16:1` or `Genesis 1:1`) and see the verse in English
+(Berean Standard Bible or World English Bible) with every Hebrew or Greek word, its meaning, and for Greek words its grammar.
+Works offline once opened, and can be added to a phone's home screen.
+
+Everything runs in the browser from the files in this folder. Nothing is sent anywhere.
+
+## Credits and licences (please keep these with any copy)
+
+- **Greek New Testament words, tagging, grammar and lexicon:** *Translators Amalgamated Greek NT (TAGNT)* and
+  *Translators Brief lexicon of Extended Strongs for Greek (TBESG)* by [STEPBible.org](https://www.STEPBible.org), from work at Tyndale House, Cambridge,
+  licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source: https://STEPBible.github.io/STEPBible-Data
+  The brief Greek lexicon is based on Abbott-Smith's *Manual Greek Lexicon of the New Testament*.
+- **Hebrew and Aramaic Old Testament words and tagging:** *Translators Amalgamated Hebrew OT (TAHOT)* by STEPBible.org from work at Tyndale House, Cambridge (CC BY 4.0),
+  based on the Leningrad Codex (via the Open Scriptures Hebrew Bible).
+- **Hebrew definitions:** *Strong's Hebrew Dictionary* (public domain), as published by the
+  [Open Scriptures Hebrew Bible Project](https://github.com/openscriptures/HebrewLexicon) (CC BY 4.0).
+- **Greek Strong's definitions:** *Strong's Greek Dictionary* (1890, public domain), XML edition by Ulrik Sandborg-Petersen (CC0).
+- **English:** *Berean Standard Bible* (public domain) and *World English Bible* (public domain).
+
+**Changes made to the data:** Greek: only words present in the NA28 text are shown, and grammar codes were expanded into plain English.
+Hebrew: Leningrad text, Qere readings and restored text are shown, variant readings are left out, and no grammar is shown.
+In both, definitions were reformatted for display. King James usage lines from Strong's were left out.
+
+This is a study aid, not a scholarly authority.

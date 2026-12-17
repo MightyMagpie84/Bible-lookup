@@ -1,0 +1,15 @@
+{
+  "name": "Bible Verse Lookup",
+  "short_name": "Bible Lookup",
+  "description": "Look up any Bible verse with English, Hebrew and Greek words, grammar and meanings.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8f4",
+  "theme_color": "#1d4e89",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
