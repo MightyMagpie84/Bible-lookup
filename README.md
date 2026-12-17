@@ -1,4 +1,4 @@
-# Bible Verse Lookup
+# Bible Word Study
 
 Type a Bible reference (for example `Romans 16:1` or `Genesis 1:1`) and see the verse in English
 (Berean Standard Bible or World English Bible) with every Hebrew or Greek word, its meaning, and for Greek words its grammar.

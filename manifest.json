@@ -1,6 +1,6 @@
 {
-  "name": "Bible Verse Lookup",
-  "short_name": "Bible Lookup",
+  "name": "Bible Word Study",
+  "short_name": "Word Study",
   "description": "Look up any Bible verse with English, Hebrew and Greek words, grammar and meanings.",
   "start_url": "./",
   "scope": "./",
