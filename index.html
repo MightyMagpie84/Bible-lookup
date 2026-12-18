@@ -584,6 +584,8 @@ function wordPage(base){
     head.appendChild(bar);
     head.appendChild(el("p","wp-note","Used in "+R.occ.length+" verse"+(R.occ.length===1?"":"s")+". The English word that translates it is highlighted. This is matched automatically by comparing English words, so in a few verses the highlight may be missing or may pick up a nearby word."));
     out.appendChild(head);
+    var gs={};R.occ.forEach(function(o){o[3].forEach(function(g){toks(g).forEach(function(t){if(!STOP[t]&&t.length>2)gs[t]=(gs[t]||0)+1;});});});
+    var UNION=Object.keys(gs).filter(function(t){return gs[t]>=1;});
     var list=el("div");out.appendChild(list);
     var more=el("button",null,"Show more verses");more.type="button";
     var shownN=0;
@@ -609,7 +611,7 @@ function wordPage(base){
       var eng=entry[tr];
       if(!eng){item.appendChild(el("p","en muted","(This verse is not in this translation at this number.)"));return;}
       var p=el("p","en");
-      var sets=[wordsToMatch(o[3]),wordsToMatch([L[3]])];
+      var sets=[wordsToMatch(o[3]),wordsToMatch([L[3]]),UNION];
       var h=highlight(eng,sets);p.appendChild(h.frag);item.appendChild(p);
       if(!h.hit)item.appendChild(el("div","nm","The word here is glossed \u201c"+o[3].filter(Boolean).join(" / ")+"\u201d, but it was not found automatically in this translation."));
     }
