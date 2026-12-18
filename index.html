@@ -596,6 +596,7 @@ window.addEventListener("hashchange",function(){
 /* ---------- wiring ---------- */
 function run(text,fromHash){
   text=(text||"").trim();
+  if(/^word=/i.test(text)){wordPage(text.slice(5));return Promise.resolve();}
   if(!text){showMsg("Please type a verse, for example Romans 16:1.");return Promise.resolve();}
   var p=parseRef(text);
   if(p.error){showMsg(p.error);return Promise.resolve();}
