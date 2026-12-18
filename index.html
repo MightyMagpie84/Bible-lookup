@@ -57,6 +57,23 @@ button.chip{background:var(--chip);color:var(--ink);font-weight:500;padding:.25r
 .wl .g{font-family:"Gentium Plus","Cardo","SBL Greek","Palatino Linotype","Times New Roman",serif;font-size:1.6rem;line-height:1.25;color:var(--greek)}
 .wl .g.he{font-family:"SBL Hebrew","Ezra SIL","Cardo","Times New Roman","Noto Serif Hebrew",serif;font-size:1.9rem;line-height:1.5;direction:rtl;text-align:left}
 .wl .tr{font-style:italic;color:var(--muted)}
+body.wordmode form,body.wordmode .examples,body.wordmode header p{display:none}
+.wp-bar a,.vitem .vr a{color:var(--accent)}
+mark{background:#ffd84d;color:#111;padding:0 .12em;border-radius:3px;font-weight:600}
+.wp-head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem;margin:1.2rem 0}
+.wp-head .big{font-family:"Gentium Plus","Cardo","SBL Greek","Palatino Linotype","Times New Roman",serif;font-size:2.2rem;color:var(--greek);line-height:1.3}
+.wp-head .big.he{font-family:"SBL Hebrew","Ezra SIL","Cardo","Times New Roman","Noto Serif Hebrew",serif;font-size:2.6rem}
+.wp-head .meta{color:var(--muted);margin:.2rem 0}
+.wp-note{font-size:.88rem;color:var(--muted);margin:.6rem 0 0}
+.wp-bar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:.8rem 0 0}
+.vitem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:.6rem 0}
+.vitem .vr{font-weight:700;color:var(--accent);font-size:.95rem}
+.vitem .vr a{color:inherit}
+.vitem .en{font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;line-height:1.6;margin:.2rem 0 0}
+.vitem .en.muted{font-size:.95rem;color:var(--muted);font-style:italic}
+.vitem .nm{font-size:.82rem;color:var(--muted);margin-top:.3rem}
+.wl a.gl{color:inherit;text-decoration:underline dotted;text-underline-offset:.2em}
+.wl .all{display:block;margin-top:.3rem;font-size:.8rem;font-weight:600;color:var(--accent)}
 .wl .blb{display:block;margin-top:.3rem;font-size:.8rem;color:var(--accent)}
 .wl .sn{display:inline-block;margin-top:.2rem;font-size:.82rem;font-weight:600;padding:.05rem .5rem;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
 .wr .row{margin:.1rem 0}
@@ -373,10 +390,11 @@ function wordGreek(w,i,full,shown,D){
   var item=el("div","word");
   var left=el("div","wl");
   left.appendChild(el("div","num","Word "+(i+1)));
-  left.appendChild(el("div","g",w[0]));
-  if(w[1])left.appendChild(el("div","tr",w[1]));
   var lids=asList(w[3]), mids=asList(w[4]);
+  var gd=el("div","g");gd.appendChild(allLink(D.lex[lids[0]][0],w[0],"gl"));left.appendChild(gd);
+  if(w[1])left.appendChild(el("div","tr",w[1]));
   left.appendChild(el("span","sn","Strong\u2019s "+lids.map(function(id){return sn(D.lex[id][0]);}).join(" + ")));
+  lids.forEach(function(id){var b=allLink(D.lex[id][0],"All verses"+(lids.length>1?" "+sn(D.lex[id][0]):"")+" \u2192","all");if(b.href)left.appendChild(b);});
   lids.forEach(function(id){var a=blbLink(D.lex[id][0],lids.length>1);if(a)left.appendChild(a);});
   item.appendChild(left);
 
@@ -402,12 +420,14 @@ function wordHebrew(w,i,full,shown,D){
   var item=el("div","word");
   var left=el("div","wl");
   left.appendChild(el("div","num","Word "+(i+1)));
-  var g=el("div","g he",w[0]);g.setAttribute("dir","rtl");g.setAttribute("lang","he");
+  var comps=w[3], roots=[], rootKeys=[], k;
+  for(k=0;k<comps.length;k+=3){if(comps[k]===1){roots.push(sn(D.lex[comps[k+1]][0]));rootKeys.push(D.lex[comps[k+1]][0]);}}
+  var g=el("div","g he");g.setAttribute("dir","rtl");g.setAttribute("lang","he");
+  g.appendChild(rootKeys.length?allLink(rootKeys[0],w[0],"gl"):document.createTextNode(w[0]));
   left.appendChild(g);
   if(w[1])left.appendChild(el("div","tr",w[1]));
-  var comps=w[3], roots=[], k;
-  for(k=0;k<comps.length;k+=3){if(comps[k]===1)roots.push(sn(D.lex[comps[k+1]][0]));}
   if(roots.length)left.appendChild(el("span","sn","Strong\u2019s "+roots.join(" + ")));
+  rootKeys.forEach(function(key){var b=allLink(key,"All verses"+(rootKeys.length>1?" "+sn(key):"")+" \u2192","all");if(b.href)left.appendChild(b);});
   for(k=0;k<comps.length;k+=3){if(comps[k]===1){var a=blbLink(D.lex[comps[k+1]][0],roots.length>1);if(a)left.appendChild(a);}}
   item.appendChild(left);
 
@@ -433,6 +453,145 @@ function wordHebrew(w,i,full,shown,D){
   item.appendChild(right);
   return item;
 }
+
+/* ---------- "all verses with this word" page ---------- */
+function allLink(key,text,cls){
+  var s=sn(key), a=document.createElement("a");
+  a.className=cls||"";a.textContent=text;
+  if(!/^[GH]\d{1,4}$/.test(s)||/^H9/.test(s))return a;
+  a.href="#word="+s;a.target="_blank";a.rel="noopener";
+  a.title="Opens a new page listing every verse that uses this word ("+s+")";
+  return a;
+}
+var STOP={};("the a an of to in on at and or but is are was were be been by for with from that it he she they his her its their him them who whom which this these those i you we me my your our not as so if then than into upon unto there here do did does have has had will shall may can would should").split(" ").forEach(function(x){STOP[x]=1;});
+function toks(g){return (g||"").toLowerCase().replace(/[\u2019]/g,"'").split(/[^a-z']+/).map(function(x){return x.replace(/'s$/,"").replace(/^'+|'+$/g,"");}).filter(Boolean);}
+function isMatch(w,t){
+  if(w===t)return true;
+  var m=Math.min(w.length,t.length);
+  if(m<4)return w===t+"s"||t===w+"s"||w===t+"es"||t===w+"es";
+  var i=0;while(i<m&&w.charAt(i)===t.charAt(i))i++;
+  return i>=Math.max(4,m-3);
+}
+function wordsToMatch(glossList){
+  var all=[],con=[];
+  glossList.forEach(function(g){toks(g).forEach(function(t){all.push(t);if(!STOP[t]&&t.length>2)con.push(t);});});
+  return con.length?con:all;
+}
+function highlight(eng,sets){
+  var parts=eng.split(/([A-Za-z\u2019'\-]+)/), hit=false, frag=document.createDocumentFragment();
+  for(var s=0;s<sets.length&&!hit;s++){
+    var T=sets[s];if(!T.length)continue;
+    frag=document.createDocumentFragment();
+    parts.forEach(function(p,i){
+      if(i%2===0){if(p)frag.appendChild(document.createTextNode(p));return;}
+      var w=p.toLowerCase().replace(/[\u2019]/g,"'").replace(/'s$/,""), ok=false;
+      for(var j=0;j<T.length;j++){if(isMatch(w,T[j])){ok=true;break;}}
+      if(ok){var m=document.createElement("mark");m.textContent=p;frag.appendChild(m);hit=true;}
+      else frag.appendChild(document.createTextNode(p));
+    });
+  }
+  if(!hit){frag=document.createDocumentFragment();frag.appendChild(document.createTextNode(eng));}
+  return {frag:frag,hit:hit};
+}
+function collectOcc(D,hebrew,base){
+  var ids={};
+  D.lex.forEach(function(L,i){if(sn(L[0])===base)ids[i]=1;});
+  var occ=[];
+  D.books.forEach(function(bk,bi){
+    var chs=bk[1];
+    for(var c=1;c<chs.length;c++){var vs=chs[c];
+      for(var v=0;v<vs.length;v++){var e=vs[v];if(!e)continue;
+        var gl=[];
+        e[2].forEach(function(w){
+          var hitw=false,k;
+          if(hebrew){for(k=0;k<w[3].length;k+=3){if(w[3][k]===1&&ids[w[3][k+1]])hitw=true;}}
+          else{asList(w[3]).forEach(function(id){if(ids[id])hitw=true;});}
+          if(hitw)gl.push(w[2]||"");
+        });
+        if(gl.length)occ.push([bi,c,v,gl]);
+      }
+    }
+  });
+  return {ids:ids,occ:occ};
+}
+var WP_PAGE=40;
+function wordPage(base){
+  document.body.classList.add("wordmode");
+  out.textContent="";
+  if(!/^[GH]\d{1,4}$/.test(base)){return showMsg("That word number is not valid.");}
+  var hebrew=base.charAt(0)==="H", key=hebrew?"ot":"nt";
+  statusEl.textContent="Loading\u2026";
+  var token=++RUNID;
+  loadBlob(key).then(function(){
+    if(token!==RUNID)return;
+    var D=BLOBS[key]; statusEl.textContent="";
+    var R=collectOcc(D,hebrew,base);
+    var firstId=-1;for(var i=0;i<D.lex.length;i++){if(R.ids[i]){firstId=i;break;}}
+    if(firstId<0)return showMsg("No entry was found for "+base+".");
+    var L=D.lex[firstId];
+    document.title=base+" \u2013 Bible Word Study";
+    var head=el("section","wp-head");
+    var big=el("div","big"+(hebrew?" he":""));
+    if(hebrew){big.setAttribute("dir","rtl");big.setAttribute("lang","he");}
+    big.textContent=L[1]||base;
+    head.appendChild(big);
+    head.appendChild(el("div","meta",[L[2],"Strong\u2019s "+base,L[3]?"basic meaning: "+L[3]:""].filter(Boolean).join(" \u00b7 ")));
+    var defs=hebrew?L[4]:L[5];
+    var db=defBox(defs,"wp",{}, "Strong\u2019s definition");if(db)head.appendChild(db);
+    var bar=el("div","wp-bar");
+    var back=el("a",null,"\u2190 Look up a verse");back.href="./";bar.appendChild(back);
+    var bl=blbLink(L[0]);if(bl)bar.appendChild(bl);
+    var sel=document.createElement("select");sel.setAttribute("aria-label","English translation");
+    ["Berean Standard Bible (BSB)","World English Bible (WEB)"].forEach(function(n,i){var o=document.createElement("option");o.value=i;o.textContent=n;sel.appendChild(o);});
+    bar.appendChild(sel);
+    head.appendChild(bar);
+    head.appendChild(el("p","wp-note","Used in "+R.occ.length+" verse"+(R.occ.length===1?"":"s")+". The English word that translates it is highlighted. This is matched automatically by comparing English words, so in a few verses the highlight may be missing or may pick up a nearby word."));
+    out.appendChild(head);
+    var list=el("div");out.appendChild(list);
+    var more=el("button",null,"Show more verses");more.type="button";
+    var shownN=0;
+    function render(){
+      var tr=+sel.value, end=Math.min(R.occ.length,shownN+WP_PAGE);
+      for(;shownN<end;shownN++){
+        var o=R.occ[shownN], bk=D.books[o[0]], entry=bk[1][o[1]][o[2]];
+        var item=el("div","vitem");
+        var vr=el("div","vr");
+        var ref=bk[0]+" "+o[1]+":"+o[2];
+        var ra=el("a",null,ref);ra.href="#"+encodeURIComponent(ref);ra.target="_blank";ra.rel="noopener";
+        ra.title="Opens this verse, word by word, in a new tab";
+        vr.appendChild(ra);item.appendChild(vr);
+        item.setAttribute("data-i",shownN);
+        fill(item,entry,o,tr);
+        list.appendChild(item);
+      }
+      more.style.display=shownN<R.occ.length?"":"none";
+      more.textContent="Show more verses ("+(R.occ.length-shownN)+" left)";
+    }
+    function fill(item,entry,o,tr){
+      var old=item.querySelector(".en,.nm");while(old){old.remove();old=item.querySelector(".en,.nm");}
+      var eng=entry[tr];
+      if(!eng){item.appendChild(el("p","en muted","(This verse is not in this translation at this number.)"));return;}
+      var p=el("p","en");
+      var sets=[wordsToMatch(o[3]),wordsToMatch([L[3]])];
+      var h=highlight(eng,sets);p.appendChild(h.frag);item.appendChild(p);
+      if(!h.hit)item.appendChild(el("div","nm","The word here is glossed \u201c"+o[3].filter(Boolean).join(" / ")+"\u201d, but it was not found automatically in this translation."));
+    }
+    more.addEventListener("click",render);
+    sel.addEventListener("change",function(){
+      var tr=+sel.value;
+      Array.prototype.forEach.call(list.children,function(item){
+        var o=R.occ[+item.getAttribute("data-i")];fill(item,D.books[o[0]][1][o[1]][o[2]],o,tr);
+      });
+    });
+    out.appendChild(more);
+    render();
+    window.scrollTo(0,0);
+  }).catch(function(err){statusEl.textContent="";showMsg("Sorry, the Bible data could not be opened. "+(err&&err.message?err.message:""));});
+}
+window.addEventListener("hashchange",function(){
+  var h2="";try{h2=decodeURIComponent((location.hash||"").slice(1));}catch(e){}
+  if(/^word=/.test(h2))wordPage(h2.slice(5));
+});
 
 /* ---------- wiring ---------- */
 function run(text,fromHash){
@@ -462,7 +621,7 @@ document.querySelectorAll("[data-ex]").forEach(function(b){
 var h="";try{h=decodeURIComponent((location.hash||"").slice(1));}catch(e){}
 var start=h||"Romans 16:1";
 $("ref").value=start;
-run(start,true);
+if(/^word=/.test(h)){wordPage(h.slice(5));}else{run(start,true);}
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
 }

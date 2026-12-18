@@ -27,3 +27,6 @@ This is a study aid, not a scholarly authority.
 
 ## Links to Blue Letter Bible
 Each word has a small "Blue Letter Bible" link to that word's Strong's page on blueletterbible.org (opens in a new tab, needs internet). Only a link is used; no Blue Letter Bible content is copied into this app. Blue Letter Bible's Permissions page states: "No permission is needed to link to resources found on our websites."
+
+## All verses for a word
+Tapping a Greek or Hebrew word (or "All verses →") opens a page listing every verse in the Bible that uses that word, in full, with the matching English word highlighted. The highlighting is automatic (comparing English words), so it can occasionally miss or pick a nearby word. This uses only the data already in the app.
