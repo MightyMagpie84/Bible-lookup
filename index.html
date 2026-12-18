@@ -539,6 +539,32 @@ function highlight(eng,sets){
   if(!hit){frag=document.createDocumentFragment();frag.appendChild(document.createTextNode(eng));}
   return {frag:frag,hit:hit};
 }
+var WSPLIT=/([A-Za-z\u2019'\-]+)/;
+function normW(p){return (p||"").toLowerCase().replace(/[\u2019]/g,"'").replace(/'s$/,"");}
+/* If the English word is not found, look at the other translation: find the word there, then use the words either side of it
+   to locate the matching spot in this translation. */
+function alignHL(eng,alt,sets){
+  var op=alt.split(WSPLIT), ep=eng.split(WSPLIT), i=-1, s, k, j;
+  for(s=0;s<sets.length&&i<0;s++){
+    for(k=1;k<op.length;k+=2){var w=normW(op[k]);for(j=0;j<sets[s].length;j++){if(isMatch(w,sets[s][j])){i=k;break;}}if(i>=0)break;}
+  }
+  if(i<0)return null;
+  var L=i>=3?normW(op[i-2]):null, R=i+2<op.length?normW(op[i+2]):null, a=-1, b=-1;
+  for(k=1;k<ep.length&&a<0;k+=2){
+    if(L!==null&&normW(ep[k])===L){
+      for(j=k+4;j<=k+6&&j<ep.length;j+=2){if(R===null||normW(ep[j])===R){a=k+2;b=j-2;break;}}
+    }
+  }
+  if(a<0&&L===null&&R!==null){for(k=1;k<ep.length;k+=2){if(normW(ep[k])===R&&k>=3){a=k-2;b=k-2;break;}}}
+  if(a<0)return null;
+  var frag=document.createDocumentFragment();
+  ep.forEach(function(p,x){
+    if(x%2===0){if(p)frag.appendChild(document.createTextNode(p));return;}
+    if(x>=a&&x<=b){var m=document.createElement("mark");m.textContent=p;frag.appendChild(m);}
+    else frag.appendChild(document.createTextNode(p));
+  });
+  return {frag:frag,hit:true};
+}
 function collectOcc(D,hebrew,base){
   var ids={};
   D.lex.forEach(function(L,i){if(sn(L[0])===base)ids[i]=1;});
@@ -621,7 +647,9 @@ function wordPage(base){
       if(!eng){item.appendChild(el("p","en muted","(This verse is not in this translation at this number.)"));return;}
       var p=el("p","en");
       var sets=[wordsToMatch(o[3]),wordsToMatch([L[3]]),UNION];
-      var h=highlight(eng,sets);p.appendChild(h.frag);item.appendChild(p);
+      var h=highlight(eng,sets);
+      if(!h.hit){var alt=entry[tr===0?1:0];if(alt){var r2=alignHL(eng,alt,sets);if(r2)h=r2;}}
+      p.appendChild(h.frag);item.appendChild(p);
       if(!h.hit)item.appendChild(el("div","nm","The word here is glossed \u201c"+o[3].filter(Boolean).join(" / ")+"\u201d, but it was not found automatically in this translation."));
     }
     more.addEventListener("click",render);
