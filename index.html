@@ -85,8 +85,8 @@ mark{background:#ffd84d;color:#111;padding:0 .12em;border-radius:3px;font-weight
 .wl .all{display:block;margin-top:.3rem;font-size:.8rem;font-weight:600;color:var(--accent)}
 .wl .blb{display:block;margin-top:.3rem;font-size:.8rem;color:var(--accent)}
 .wl .sn{display:inline-block;margin-top:.2rem;font-size:.82rem;font-weight:600;padding:.05rem .5rem;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
-.wr .row{margin:.1rem 0}
-.k{display:inline-block;min-width:8.2rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.wr .row{margin:.3rem 0;display:flex;gap:1rem;align-items:baseline}
+.k{flex:none;width:10.5rem;font-size:.84rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:800}
 .defbox{margin:.5rem 0 .2rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:var(--chip);border-radius:0 8px 8px 0;font-size:.93rem}
 .defbox .ln{margin:.18rem 0}
 .defbox .l1{margin-left:1rem}.defbox .l2{margin-left:2rem}.defbox .l3{margin-left:3rem}.defbox .l4{margin-left:4rem}
@@ -101,7 +101,7 @@ footer a{color:var(--accent)}
   body{font-size:16px}
   .word{grid-template-columns:1fr}
   .wl{margin-bottom:.5rem}
-  .k{display:block;min-width:0}
+  .wr .row{display:block}.k{display:block;width:auto;margin-bottom:.1rem}
 }
 @media print{#themebtn,form,.examples{display:none}body{background:#fff;color:#000}.verse{border:0;break-inside:avoid}}
 </style>
