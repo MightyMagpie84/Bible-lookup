@@ -57,6 +57,7 @@ button.chip{background:var(--chip);color:var(--ink);font-weight:500;padding:.25r
 .wl .g{font-family:"Gentium Plus","Cardo","SBL Greek","Palatino Linotype","Times New Roman",serif;font-size:1.6rem;line-height:1.25;color:var(--greek)}
 .wl .g.he{font-family:"SBL Hebrew","Ezra SIL","Cardo","Times New Roman","Noto Serif Hebrew",serif;font-size:1.9rem;line-height:1.5;direction:rtl;text-align:left}
 .wl .tr{font-style:italic;color:var(--muted)}
+.wl .blb{display:block;margin-top:.3rem;font-size:.8rem;color:var(--accent)}
 .wl .sn{display:inline-block;margin-top:.2rem;font-size:.82rem;font-weight:600;padding:.05rem .5rem;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
 .wr .row{margin:.1rem 0}
 .k{display:inline-block;min-width:8.2rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
@@ -263,7 +264,20 @@ function kv(parent,label,value,cls){
   return r;
 }
 function asList(x){return Array.isArray(x)?x:[x];}
-function sn(key){return key.replace(/^([GH])0*/,"$1").replace(/[A-Z]$/,"");}
+function sn(key){return key.replace(/^([GH])0*/,"$1").replace(/[A-Za-z]$/,"");}
+/* Plain link to Blue Letter Bible's own page for a Strong's number. Nothing is copied from that site. */
+function blbLink(key,multi){
+  var s=sn(key), m=/^([GH])(\d+)$/.exec(s);
+  if(!m)return null;
+  var n=+m[2];
+  if(n<1||n>(m[1]==="G"?5624:8674))return null;
+  var a=document.createElement("a");
+  a.className="blb";a.href="https://www.blueletterbible.org/lexicon/"+s;
+  a.target="_blank";a.rel="noopener noreferrer";
+  a.textContent="Blue Letter Bible"+(multi?" "+s:"")+" \u2197";
+  a.title="Opens Blue Letter Bible's page for "+s+" in a new tab (needs internet)";
+  return a;
+}
 var MAX_VERSES=30;
 
 /* ---------- rendering ---------- */
@@ -363,6 +377,7 @@ function wordGreek(w,i,full,shown,D){
   if(w[1])left.appendChild(el("div","tr",w[1]));
   var lids=asList(w[3]), mids=asList(w[4]);
   left.appendChild(el("span","sn","Strong\u2019s "+lids.map(function(id){return sn(D.lex[id][0]);}).join(" + ")));
+  lids.forEach(function(id){var a=blbLink(D.lex[id][0],lids.length>1);if(a)left.appendChild(a);});
   item.appendChild(left);
 
   var right=el("div","wr");
@@ -393,6 +408,7 @@ function wordHebrew(w,i,full,shown,D){
   var comps=w[3], roots=[], k;
   for(k=0;k<comps.length;k+=3){if(comps[k]===1)roots.push(sn(D.lex[comps[k+1]][0]));}
   if(roots.length)left.appendChild(el("span","sn","Strong\u2019s "+roots.join(" + ")));
+  for(k=0;k<comps.length;k+=3){if(comps[k]===1){var a=blbLink(D.lex[comps[k+1]][0],roots.length>1);if(a)left.appendChild(a);}}
   item.appendChild(left);
 
   var right=el("div","wr");

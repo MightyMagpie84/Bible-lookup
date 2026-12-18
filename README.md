@@ -24,3 +24,6 @@ Hebrew: Leningrad text, Qere readings and restored text are shown, variant readi
 In both, definitions were reformatted for display. King James usage lines from Strong's were left out.
 
 This is a study aid, not a scholarly authority.
+
+## Links to Blue Letter Bible
+Each word has a small "Blue Letter Bible" link to that word's Strong's page on blueletterbible.org (opens in a new tab, needs internet). Only a link is used; no Blue Letter Bible content is copied into this app. Blue Letter Bible's Permissions page states: "No permission is needed to link to resources found on our websites."
