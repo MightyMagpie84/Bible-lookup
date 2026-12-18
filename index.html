@@ -59,6 +59,15 @@ button.chip{background:var(--chip);color:var(--ink);font-weight:500;padding:.25r
 .wl .tr{font-style:italic;color:var(--muted)}
 body.wordmode form,body.wordmode .examples,body.wordmode header p{display:none}
 .wp-bar a,.vitem .vr a{color:var(--accent)}
+#helpbtn{margin-top:.7rem;font-size:.95rem;padding:.45rem .9rem;min-height:2.5rem;background:var(--chip);color:var(--ink);border:1px solid var(--line);font-weight:600}
+#help{border:1px solid var(--line);border-radius:14px;padding:0;max-width:40rem;width:calc(100% - 1.5rem);max-height:88vh;background:var(--card);color:var(--ink)}
+#help::backdrop{background:rgba(0,0,0,.55)}
+#help .in{padding:1rem 1.2rem 1.2rem;overflow:auto;max-height:88vh}
+#help h2{margin:.2rem 0 .6rem;font-size:1.3rem}
+#help h3{margin:1.1rem 0 .3rem;font-size:1rem;color:var(--accent)}
+#help p,#help li{margin:.3rem 0;font-size:.98rem}
+#help ul,#help ol{padding-left:1.3rem;margin:.3rem 0}
+#help .x{float:right;margin:0 0 .5rem .5rem}
 mark{background:#ffd84d;color:#111;padding:0 .12em;border-radius:3px;font-weight:600}
 .wp-head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem;margin:1.2rem 0}
 .wp-head .big{font-family:"Gentium Plus","Cardo","SBL Greek","Palatino Linotype","Times New Roman",serif;font-size:2.2rem;color:var(--greek);line-height:1.3}
@@ -99,10 +108,36 @@ footer a{color:var(--accent)}
 </head>
 <body>
 <button id="themebtn" type="button" aria-label="Switch between light and dark">Light / Dark</button>
+<dialog id="help" aria-labelledby="helptitle"><div class="in">
+<button type="button" class="x" id="helpx">Close</button>
+<h2 id="helptitle">How to use Bible Word Study</h2>
+<h3>1. Look up a verse</h3>
+<p>Type a reference in the box and tap <b>Show verse</b>. Examples: <i>Romans 16:1</i>, <i>John 3:16</i>, <i>1 Cor 13:4-7</i>, <i>Psalm 23</i>, <i>Jude 3</i>. Short book names work (Gen, Matt, 1 Jn). A whole chapter shows its first 30 verses, so ask for a smaller range to see the rest. Or tap one of the "Try" buttons.</p>
+<h3>2. Read the verse and the original words</h3>
+<ul>
+<li>The English verse is at the top. Choose the <b>Berean Standard Bible</b> or the <b>World English Bible</b> (both public domain, modern English).</li>
+<li>Below it is the Greek (New Testament) or Hebrew (Old Testament) text, then every word one by one.</li>
+<li>For each word you see its dictionary form, how to say it, its basic meaning, what it means in this verse, and a Strong&#8217;s number. Greek words also show their grammar in plain English.</li>
+<li><b>Word detail</b>: choose <i>Full definitions</i> for the complete dictionary entries, or <i>Short meanings only</i> for a quicker read.</li>
+</ul>
+<h3>3. See every verse that uses a word</h3>
+<p>Tap any Greek or Hebrew word (it has a dotted underline), or the blue <b>All verses &#8594;</b> link under it. A new page lists every verse in the Bible that uses that word, in full, with the English word highlighted. Use <b>Show more verses</b> for common words. The highlight is found automatically, so in a few verses it may be missing or may pick a nearby word.</p>
+<h3>4. Read more online (optional)</h3>
+<p>The <b>Blue Letter Bible &#8599;</b> link under each word opens that website&#8217;s page for the word in a new tab. It needs internet, and that site may show other translations and older English. Everything else in this app works without internet.</p>
+<h3>5. Tips</h3>
+<ul>
+<li>Use <b>Light / Dark</b> at the top to change the colours.</li>
+<li>Verse numbers follow the Greek text in the New Testament and English Bibles in the Old Testament, so a few verses differ or are missing in one translation.</li>
+<li>To keep it on your phone, open the web address in Chrome (or Safari on iPhone) and choose <b>Install app</b> or <b>Add to Home Screen</b>. After the first visit it also works offline.</li>
+<li>If something looks out of date after an update, close the app fully and open it again while online.</li>
+</ul>
+<p style="margin-top:1rem;font-size:.85rem;color:var(--muted)">Sources and credits are at the bottom of the page.</p>
+</div></dialog>
 <div class="wrap">
   <header>
     <h1>Bible Word Study</h1>
     <p>Type any Bible reference to see the verse in English, with every Hebrew or Greek word and its meaning (Greek words also show their grammar).</p>
+    <button id="helpbtn" type="button" aria-haspopup="dialog">How to use this tool</button>
   </header>
 
   <form id="f" autocomplete="off">
@@ -626,6 +661,12 @@ if(/^word=/.test(h)){wordPage(h.slice(5));}else{run(start,true);}
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
 }
+(function(){var d=document.getElementById("help"),b=document.getElementById("helpbtn"),x=document.getElementById("helpx");
+if(!d||!b)return;
+b.addEventListener("click",function(){if(d.showModal)d.showModal();else d.setAttribute("open","");});
+x.addEventListener("click",function(){if(d.close)d.close();else d.removeAttribute("open");});
+d.addEventListener("click",function(e){if(e.target===d&&d.close)d.close();});
+})();
 window.__bvl={parseRef:parseRef,run:run,blobs:BLOBS};
 })();
 </script>
