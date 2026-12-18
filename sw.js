@@ -1,7 +1,7 @@
 /* Lets Bible Verse Lookup work offline after the first visit.
    If you ever replace index.html with a new version, change the number in CACHE
-   (for example bible-lookup-v15) so phones fetch the new copy. */
-const CACHE = 'bible-lookup-v15';
+   (for example bible-lookup-v16) so phones fetch the new copy. */
+const CACHE = 'bible-lookup-v16';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
