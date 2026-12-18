@@ -30,3 +30,10 @@ Each word has a small "Blue Letter Bible" link to that word's Strong's page on b
 
 ## All verses for a word
 Tapping a Greek or Hebrew word (or "All verses →") opens a page listing every verse in the Bible that uses that word, in full, with the matching English word highlighted. The highlighting is automatic (comparing English words), so it can occasionally miss or pick a nearby word. This uses only the data already in the app.
+
+## More translations (version 17)
+- **Free Bible Version (FBV)**, (c) 2018 Dr. Jonathan Gallagher, CC BY-SA 4.0. Source: https://ebible.org/engfbv/
+- **Literal Standard Version (LSV)**, (c) 2020 Covenant Press, CC BY-SA 4.0. Source: https://ebible.org/englsv/
+- The FBV and LSV text stays under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: footnotes, headings, word tags and formatting removed. Taken from the translations' own USFM files (complete).
+- A few New Testament verses are absent from these translations because their translators follow the critical Greek text (FBV 15, LSV 3), as with the BSB (19) and WEB (7).
+- Not added: the KJV (Crown rights in the UK) and the Bible in Basic English (UK copyright status unclear).
