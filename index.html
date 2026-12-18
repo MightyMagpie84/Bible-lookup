@@ -61,9 +61,12 @@ button.chip{background:var(--chip);color:var(--ink);font-weight:500;padding:.25r
 body.wordmode form,body.wordmode .examples,body.wordmode header p{display:none}
 .wp-bar a,.vitem .vr a{color:var(--accent)}
 #helpbtn{margin-top:.7rem;font-size:.95rem;padding:.45rem .9rem;min-height:2.5rem;background:var(--chip);color:var(--ink);border:1px solid var(--line);font-weight:600}
-#help{border:1px solid var(--line);border-radius:14px;padding:0;max-width:40rem;width:calc(100% - 1.5rem);max-height:88vh;background:var(--card);color:var(--ink)}
+#help{border:1px solid var(--line);border-radius:14px;padding:0;max-width:40rem;width:calc(100% - 1.5rem);height:calc(100vh - 3rem);max-height:calc(100vh - 3rem);overflow:hidden;background:var(--card);color:var(--ink)}
+@supports (height:100dvh){#help{height:calc(100dvh - 3rem);max-height:calc(100dvh - 3rem)}}
+#help[open]{display:flex;flex-direction:column}
 #help::backdrop{background:rgba(0,0,0,.55)}
-#help .in{padding:1rem 1.2rem 1.2rem;overflow:auto;max-height:88vh}
+#help .in{padding:1rem 1.2rem 1.2rem;flex:1 1 auto;min-height:0;overflow-y:scroll;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:auto}
+body:has(#help[open]){overflow:hidden}
 #help h2{margin:.2rem 0 .6rem;font-size:1.3rem}
 #help h3{margin:1.1rem 0 .3rem;font-size:1rem;color:var(--accent)}
 #help p,#help li{margin:.3rem 0;font-size:.98rem}
@@ -118,7 +121,7 @@ footer a{color:var(--accent)}
 </head>
 <body>
 <button id="themebtn" type="button" aria-label="Switch between light and dark">Light / Dark</button>
-<dialog id="help" aria-labelledby="helptitle"><div class="in">
+<dialog id="help" aria-labelledby="helptitle"><div class="in" tabindex="0">
 <button type="button" class="x" id="helpx">Close</button>
 <h2 id="helptitle">How to use Bible Word Study</h2>
 <h3>1. Look up a verse</h3>
@@ -141,7 +144,7 @@ footer a{color:var(--accent)}
 <li>To keep it on your phone, open the web address in Chrome (or Safari on iPhone) and choose <b>Install app</b> or <b>Add to Home Screen</b>. After the first visit it also works offline.</li>
 <li>If something looks out of date after an update, close the app fully and open it again while online.</li>
 </ul>
-<p style="margin-top:1rem;font-size:.85rem;color:var(--muted)">Sources and credits are at the bottom of the page. App version 18.</p>
+<p style="margin-top:1rem;font-size:.85rem;color:var(--muted)">Sources and credits are at the bottom of the page. App version 19.</p>
 </div></dialog>
 <div class="wrap">
   <header>
@@ -711,7 +714,7 @@ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
 }
 (function(){var d=document.getElementById("help"),b=document.getElementById("helpbtn"),x=document.getElementById("helpx");
 if(!d||!b)return;
-b.addEventListener("click",function(){if(d.showModal)d.showModal();else d.setAttribute("open","");});
+b.addEventListener("click",function(){if(d.showModal)d.showModal();else d.setAttribute("open","");var i=d.querySelector(".in");if(i){i.scrollTop=0;i.focus({preventScroll:true});}});
 x.addEventListener("click",function(){if(d.close)d.close();else d.removeAttribute("open");});
 d.addEventListener("click",function(e){if(e.target===d&&d.close)d.close();});
 })();
