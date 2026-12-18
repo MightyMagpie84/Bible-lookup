@@ -92,6 +92,13 @@ mark{background:#ffd84d;color:#111;padding:0 .12em;border-radius:3px;font-weight
 .defbox{margin:.5rem 0 .2rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:var(--chip);border-radius:0 8px 8px 0;font-size:.93rem}
 .defbox .ln{margin:.18rem 0}
 .defbox .l1{margin-left:1rem}.defbox .l2{margin-left:2rem}.defbox .l3{margin-left:3rem}.defbox .l4{margin-left:4rem}
+.defbox summary.lh{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.5rem;margin-bottom:0;padding:.2rem 0;color:var(--accent);font-size:.82rem}
+.defbox summary.lh::-webkit-details-marker{display:none}
+.defbox summary.lh::before{content:"\25B6";font-size:.7rem;transition:transform .15s}
+.defbox[open] summary.lh::before{transform:rotate(90deg)}
+.defbox summary.lh::after{content:"tap to expand";font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);font-size:.78rem}
+.defbox[open] summary.lh::after{content:"tap to collapse"}
+.defbox[open] summary.lh{margin-bottom:.4rem}
 .defbox .lh{font-weight:600;margin-bottom:.3rem;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
 .defbox.seen{font-style:italic;color:var(--muted)}
 .sub{margin-top:.4rem;padding-top:.4rem;border-top:1px dashed var(--line)}
@@ -120,7 +127,7 @@ footer a{color:var(--accent)}
 <li>The English verse is at the top. Choose the <b>Berean Standard Bible</b> or the <b>World English Bible</b> (both public domain, modern English).</li>
 <li>Below it is the Greek (New Testament) or Hebrew (Old Testament) text, then every word one by one.</li>
 <li>For each word you see its dictionary form, how to say it, its basic meaning, what it means in this verse, and a Strong&#8217;s number. Greek words also show their grammar in plain English.</li>
-<li><b>Word detail</b>: choose <i>Full definitions</i> for the complete dictionary entries, or <i>Short meanings only</i> for a quicker read.</li>
+<li><b>Word detail</b>: choose <i>Full definitions</i> to add the complete dictionary entries, or <i>Short meanings only</i> for a quicker read. Each full definition starts folded up: tap its heading (for example <b>FULL DEFINITION</b>) to open it, and tap again to close it.</li>
 </ul>
 <h3>3. See every verse that uses a word</h3>
 <p>Tap any Greek or Hebrew word (it has a dotted underline), or the blue <b>All verses &#8594;</b> link under it. A new page lists every verse in the Bible that uses that word, in full, with the English word highlighted. Use <b>Show more verses</b> for common words. The highlight is found automatically, so in a few verses it may be missing or may pick a nearby word.</p>
@@ -377,15 +384,17 @@ function showMsg(msg){
   out.appendChild(el("div","msg",msg));
 }
 
-function defBox(lines,id,shown,heading){
+function defBox(lines,id,shown,heading,open){
   if(!lines||!lines.length)return null;
   var size=0;lines.forEach(function(l){size+=l[1].length;});
   if(shown[id]&&size>250){
     return el("div","defbox seen","The full definition of this word appears above, where it first occurs.");
   }
   shown[id]=true;
-  var db=el("div","defbox");
-  db.appendChild(el("div","lh",heading));
+  var db=document.createElement("details");db.className="defbox";
+  if(open)db.open=true;
+  var sm=document.createElement("summary");sm.className="lh";sm.textContent=heading;
+  db.appendChild(sm);
   lines.forEach(function(line){
     var d=el("div","ln l"+Math.min(line[0],4));
     d.innerHTML=line[1]; // cleaned at build time: only <b> and <i> remain
@@ -574,7 +583,7 @@ function wordPage(base){
     head.appendChild(big);
     head.appendChild(el("div","meta",[L[2],"Strong\u2019s "+base,L[3]?"basic meaning: "+L[3]:""].filter(Boolean).join(" \u00b7 ")));
     var defs=hebrew?L[4]:L[5];
-    var db=defBox(defs,"wp",{}, "Strong\u2019s definition");if(db)head.appendChild(db);
+    var db=defBox(defs,"wp",{}, "Strong\u2019s definition",true);if(db)head.appendChild(db);
     var bar=el("div","wp-bar");
     var back=el("a",null,"\u2190 Look up a verse");back.href="./";bar.appendChild(back);
     var bl=blbLink(L[0]);if(bl)bar.appendChild(bl);
