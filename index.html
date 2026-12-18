@@ -140,7 +140,7 @@ footer a{color:var(--accent)}
 <li>To keep it on your phone, open the web address in Chrome (or Safari on iPhone) and choose <b>Install app</b> or <b>Add to Home Screen</b>. After the first visit it also works offline.</li>
 <li>If something looks out of date after an update, close the app fully and open it again while online.</li>
 </ul>
-<p style="margin-top:1rem;font-size:.85rem;color:var(--muted)">Sources and credits are at the bottom of the page.</p>
+<p style="margin-top:1rem;font-size:.85rem;color:var(--muted)">Sources and credits are at the bottom of the page. App version 14.</p>
 </div></dialog>
 <div class="wrap">
   <header>
@@ -700,6 +700,8 @@ var start=h||"Romans 16:1";
 $("ref").value=start;
 if(/^word=/.test(h)){wordPage(h.slice(5));}else{run(start,true);}
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  var hadCtl=!!navigator.serviceWorker.controller, reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtl&&!reloaded){reloaded=true;location.reload();}});
   window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
 }
 (function(){var d=document.getElementById("help"),b=document.getElementById("helpbtn"),x=document.getElementById("helpx");
